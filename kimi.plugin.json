@@ -1,0 +1,39 @@
+{
+  "name": "interject",
+  "version": "0.1.14",
+  "description": "Ambient discovery and research engine. Continuously scans arXiv, Hacker News, GitHub, and Anthropic docs for new capabilities, workflows, and tools relevant to your engineering ecosystem. Creates beads with briefings and draft plans based on a learned recommendation model.",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "discovery",
+    "recommendation",
+    "ambient-scanning",
+    "arxiv",
+    "hackernews",
+    "mcp-server"
+  ],
+  "homepage": "https://github.com/mistakeknot/interject#readme",
+  "author": "MK",
+  "interface": {
+    "displayName": "interject",
+    "shortDescription": "Ambient discovery and research engine. Continuously scans arXiv, Hacker News, GitHub, and Anthropic docs for new capa..."
+  },
+  "skills": "./skills/",
+  "mcpServers": {
+    "interject": {
+      "command": "./bin/launch-mcp.sh",
+      "env": {
+        "EXA_API_KEY": "${EXA_API_KEY}",
+        "TAVILY_API_KEY": "${TAVILY_API_KEY}",
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}",
+        "SEARXNG_URL": "${SEARXNG_URL}"
+      }
+    }
+  },
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "command": "${KIMI_PLUGIN_ROOT}/hooks/session-start.sh"
+    }
+  ]
+}
